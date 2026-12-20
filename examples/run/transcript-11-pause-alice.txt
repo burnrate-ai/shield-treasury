@@ -1,0 +1,4 @@
+[2026-12-20T15:30:57.419Z] customer wallet: syncing
+  memo alice:freeze:vendor-invoice-looks-wrong  st1 freeze vendor-invoice-looks-wrong alice YacXXaHnOjupZwEq…
+  sent 1 signed memo(s) in one shielded tx: e8b0fb3d3fa732263a3d7b041918a6313ebb22a1649b84cddb8e5f7ee2d903fc
+  https://testnet.zcashexplorer.app/transactions/e8b0fb3d3fa732263a3d7b041918a6313ebb22a1649b84cddb8e5f7ee2d903fc

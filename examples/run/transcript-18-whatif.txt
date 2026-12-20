@@ -1,0 +1,4 @@
+What if the treasurer pays after the budget expired (clock set to 2026-12-28)?
+  DENY budget_expired the approved budget expired at 2026-12-27T00:00:00Z
+What if members approve amendment v2 and a treasurer still runs on the v1 policy?
+  DENY superseded_budget this policy was compiled from budget 7a178bd39ad61813, but the members approved 99b59e95ebdcef34 since; recompile

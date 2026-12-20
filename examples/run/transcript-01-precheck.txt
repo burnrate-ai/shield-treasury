@@ -1,0 +1,2 @@
+The AI treasurer tries to pay INV-101 before the members have voted:
+  DENY no_approved_budget no budget has reached quorum: the treasury cannot pay anyone yet

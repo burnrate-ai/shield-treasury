@@ -1,0 +1,3 @@
+CSV D:\Github Projects\shield-treasury\out\run\books-2026-12-20.csv
+PDF D:\Github Projects\shield-treasury\out\run\books-2026-12-20.pdf
+summary by meta-llama/llama-3.3-70b-instruct via Overpay ($0.0001): Our club has 3 members and 2 budgets, with 1 approved and 1 not approved. We have handled 12 invoices. Our income is 0.0001 TAZ and spending is 0.006 TAZ, with fees of 0.00006000000000000001 TAZ. For illustrative purposes, the fiat value of our AI inference costs is around 0.002413 USD, but please n

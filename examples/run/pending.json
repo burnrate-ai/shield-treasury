@@ -1,0 +1,12 @@
+{
+  "050dc4dd8f5d4f55bc3fb0d8f0f002d9b200adef023eb41bcd8994bb4cf344ba": {
+    "start": 4766241,
+    "amountZat": "300000",
+    "payee": "hall:Hall owner"
+  },
+  "c9c35dba99dc966a077e901c01987b7368143348b0b2c6b55788fad00d9a329c": {
+    "start": 4766241,
+    "amountZat": "300000",
+    "payee": "catering:Campus Coffee"
+  }
+}

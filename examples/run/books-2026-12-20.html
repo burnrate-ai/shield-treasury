@@ -1,0 +1,191 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bookkeeping report 2026-12-20</title>
+<style>
+@page { size: A4; margin: 14mm 12mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1b1f24; font-size: 10.5pt; }
+h1 { font-size: 19pt; margin: 0 0 2px; } h2 { font-size: 12.5pt; margin: 16px 0 6px; border-bottom: 1px solid #d0d5db; padding-bottom: 3px; }
+.meta { color: #57606a; font-size: 9.5pt; } .badge { display: inline-block; background: #e8f5ec; color: #1a7f37; border: 1px solid #a6dbb4; border-radius: 4px; padding: 1px 6px; font-size: 9pt; }
+.warn { background: #fff8e1; border: 1px solid #f0d58c; border-radius: 6px; padding: 6px 9px; font-size: 9pt; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 4px 5px; border-bottom: 1px solid #eaeef2; vertical-align: top; font-size: 9pt; }
+th { background: #f3f5f7; font-weight: 600; } .num { text-align: right; white-space: nowrap; } .mono { font-family: Consolas, monospace; } .small { font-size: 7.5pt; color: #57606a; }
+.dim { color: #6e7781; font-size: 8pt; } tr.in td:nth-child(4) { color: #1a7f37; } tr.out td:nth-child(4) { color: #b42318; }
+.sum td { font-size: 10pt; } .summary { background: #f6f8fa; border-left: 3px solid #f4b728; padding: 8px 10px; white-space: pre-wrap; }
+a { color: #0969da; text-decoration: none; } .disc { margin-top: 14px; font-size: 8.5pt; color: #57606a; border-top: 1px solid #d0d5db; padding-top: 6px; }
+</style></head><body>
+<h1>Bookkeeping report · 2026-12-20</h1>
+<div class="meta">Wallet: <b>Chess Club Astana treasury (shielded, Zcash testnet)</b> · Network: Zcash testnet · Generated 2026-12-20 15:37:05 UTC</div>
+<div style="margin-top:6px"><span class="badge">Read with the wallet's viewing key only · no spending key used</span> <span class="dim">view-only wallet imported from the treasury's UFVK</span></div>
+<div class="warn"><b>Illustrative fiat values.</b> Testnet coins have no value. Fiat columns use the mainnet ZEC daily price for the UTC day of each block, only to show the format.</div>
+<h2>Summary</h2>
+<table class="sum">
+<tr><th></th><th class="num">TAZ (testnet ZEC)</th><th class="num">USD</th><th class="num">EUR</th></tr>
+<tr><td>Income (10 incoming payments)</td><td class="num">0.0001</td><td class="num">$0.0680</td><td class="num">€0.0640</td></tr>
+<tr><td>Spending (3 outgoing payments)</td><td class="num">0.006</td><td class="num">$4.12</td><td class="num">€3.86</td></tr>
+<tr><td>Network fees (ZIP 317)</td><td class="num">0.00006</td><td class="num" colspan="2"><span class="dim">included in the fiat value of outgoing rows</span></td></tr>
+<tr><td>AI inference paid via Overpay (15 orders, off-chain, USD credits)</td><td class="num">–</td><td class="num">$0.0025</td><td class="num">–</td></tr>
+<tr><td><b>Net on-chain</b> (income − spending − fees)</td><td class="num"><b>-0.00596</b></td><td class="num" colspan="2"></td></tr>
+</table>
+<h2>In plain language</h2>
+<div class="summary">Our club has 3 members and 2 budgets, with 1 approved and 1 not approved. We have handled 12 invoices. Our income is 0.0001 TAZ and spending is 0.006 TAZ, with fees of 0.00006000000000000001 TAZ. For illustrative purposes, the fiat value of our AI inference costs is around 0.002413 USD, but please note these fiat values are testnet and not reflective of real-world values. The club is currently active, not paused.</div>
+<div class="dim" style="margin-top:4px">Written by meta-llama/llama-3.3-70b-instruct through Overpay from the totals above (not from raw addresses); generating it cost $0.0001.</div>
+<h2>Ledger (13 rows, block time UTC)</h2>
+<table><tr><th>Date (UTC)</th><th>Tx</th><th>Dir</th><th class="num">Amount</th><th class="num">Fee</th><th class="num">Fiat</th><th>Category · memo · counterparty</th></tr>
+<tr class="in">
+  <td>2026-12-20 15:18:45</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca">8af70ed591…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 yes 7a178bd39ad61813 carol v5AfzDSFp2dDu4zDKZxXQZnTsh98Iab7CmRR_Nd…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:18:45</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca">8af70ed591…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 yes 7a178bd39ad61813 bob RWrtMRXEQ6ZdJ-wVWMwiQjiCK2TJKTR_F5hegke-z…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:18:45</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca">8af70ed591…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 yes 7a178bd39ad61813 carol OSDlF1gG50f7BOqTthmdODYcXqkMDzkasZFceZ_…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:18:59</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a">1214694747…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 yes 7a178bd39ad61813 alice waTeqxHrWBhwq2QHrrejXwoTOkXarLR6FauhxkM…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="out">
+  <td>2026-12-20 15:26:08</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/efa0d34ed3a0d0c9a027102acf4b4d286718d48a8ebb19c3f43d9acd78fa51b2">efa0d34ed3…</a></td>
+  <td>out</td>
+  <td class="num">−0.002</td>
+  <td class="num">0.00002</td>
+  <td class="num">$1.37<br><span class="dim">€1.29</span></td>
+  <td>outgoing transfer<br><span class="dim">memo: INV-101</span><br><span class="dim">Campus Coffee (budget line: catering)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:27:00</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac">e5f0f2f9eb…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 object c9c35dba99dc966a bob VxAFwG0EBLb4iB_WzSpCMdJoGtsqHsayxdbhLj…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:27:00</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac">e5f0f2f9eb…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 object c9c35dba99dc966a carol Uz7KLFi9NycGqBbYkujOA0ki8Dj-0Ul9Bank…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:31:31</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/e8b0fb3d3fa732263a3d7b041918a6313ebb22a1649b84cddb8e5f7ee2d903fc">e8b0fb3d3f…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 freeze vendor-invoice-looks-wrong alice YacXXaHnOjupZwEqLJsLq2fxeG…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="out">
+  <td>2026-12-20 15:31:31</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/d51a196feccce6c741c16244c8a6917f5ba8cd413296c5225324f944d12ed888">d51a196fec…</a></td>
+  <td>out</td>
+  <td class="num">−0.003</td>
+  <td class="num">0.00002</td>
+  <td class="num">$2.05<br><span class="dim">€1.92</span></td>
+  <td>outgoing transfer<br><span class="dim">memo: INV-102</span><br><span class="dim">Hall owner (budget line: hall)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:33:19</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6">8a193c8d36…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 lift e8b0fb3d3fa73226 alice _2_uWxSnRZAXnuHpAEfOC5t-GM-77H44QGWshn…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:33:19</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6">8a193c8d36…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 lift e8b0fb3d3fa73226 carol FbKXfM80f7WPCKjwIZhj4y896Eq6JTPYjQUKnE…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="in">
+  <td>2026-12-20 15:33:19</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6">8a193c8d36…</a></td>
+  <td>in</td>
+  <td class="num">+0.00001</td>
+  <td class="num"></td>
+  <td class="num">$0.0068<br><span class="dim">€0.0064</span></td>
+  <td>incoming transfer<br><span class="dim">memo: st1 lift e8b0fb3d3fa73226 bob m1MEUI2zJxwaZnL_4MUrnyxTcLVU-Rduua9fuSqA…</span><br><span class="dim">shielded sender (not visible on chain)</span></td>
+</tr>
+<tr class="out">
+  <td>2026-12-20 15:35:01</td>
+  <td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/689ee69cd2ce2776216637f777137f3761827904ade30821c1b16f6e36c2621d">689ee69cd2…</a></td>
+  <td>out</td>
+  <td class="num">−0.001</td>
+  <td class="num">0.00002</td>
+  <td class="num">$0.6935<br><span class="dim">€0.6500</span></td>
+  <td>outgoing transfer<br><span class="dim">memo: INV-105</span><br><span class="dim">Campus Coffee (budget line: catering)</span></td>
+</tr>
+</table>
+<h2>Governance evidence (members' signed memos, read with the viewing key)</h2>
+<table><tr><th>Kind</th><th>Member</th><th>Subject</th><th>Status</th><th>Memo tx</th></tr>
+<tr><td>yes</td><td>carol</td><td class="mono">7a178bd39ad61813</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca">8af70ed591fd…</a></td></tr>
+<tr><td>yes</td><td>bob</td><td class="mono">7a178bd39ad61813</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca">8af70ed591fd…</a></td></tr>
+<tr><td>yes</td><td>carol</td><td class="mono">7a178bd39ad61813</td><td>bad_signature</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca">8af70ed591fd…</a></td></tr>
+<tr><td>yes</td><td>alice</td><td class="mono">7a178bd39ad61813</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a">1214694747a0…</a></td></tr>
+<tr><td>object</td><td>bob</td><td class="mono">c9c35dba99dc966a</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac">e5f0f2f9eb6f…</a></td></tr>
+<tr><td>object</td><td>carol</td><td class="mono">c9c35dba99dc966a</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac">e5f0f2f9eb6f…</a></td></tr>
+<tr><td>freeze</td><td>alice</td><td class="mono">vendor-invoice-looks-wrong</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/e8b0fb3d3fa732263a3d7b041918a6313ebb22a1649b84cddb8e5f7ee2d903fc">e8b0fb3d3fa7…</a></td></tr>
+<tr><td>lift</td><td>alice</td><td class="mono">e8b0fb3d3fa73226</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6">8a193c8d3634…</a></td></tr>
+<tr><td>lift</td><td>carol</td><td class="mono">e8b0fb3d3fa73226</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6">8a193c8d3634…</a></td></tr>
+<tr><td>lift</td><td>bob</td><td class="mono">e8b0fb3d3fa73226</td><td>counted</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6">8a193c8d3634…</a></td></tr>
+</table>
+<p>Budget v1 <span class="mono">7a178bd39ad618134def4c63249f863ff115386955b09ee9080b86513463e86a</span>: yes 3, no 0 (quorum 3, yes ≥ 2) → <b>approved</b></p>
+<p>Budget v2 <span class="mono">99b59e95ebdcef34db658bc1634047ec91c29fa5a0df276439f7bcdbed9cdccd</span>: yes 0, no 0 (quorum 3, yes ≥ 2) → <b>not approved</b></p>
+<p>Treasury paused: <b>no</b></p>
+<h2>Treasurer decisions and economics</h2>
+<table><tr><th>Invoice</th><th>Decisions</th><th>Payout tx</th><th class="num">Overpay cost</th><th class="num">Service fee</th><th class="num">Break-even ZEC price</th></tr>
+<tr><td>INV-102</td><td>DENY pending_objection_window</td><td class="mono"></td><td class="num">$0.0000</td><td class="num">0.0002 ZEC</td><td class="num">$0.00</td></tr>
+<tr><td>INV-103</td><td>DENY over_per_payment_limit,over_per_request_limit</td><td class="mono"></td><td class="num">$0.0000</td><td class="num">0.0002 ZEC</td><td class="num">$0.00</td></tr>
+<tr><td>INV-104</td><td>DENY recipient_not_allowlisted</td><td class="mono"></td><td class="num">$0.0000</td><td class="num">0.0002 ZEC</td><td class="num">$0.00</td></tr>
+<tr><td>INV-106</td><td>DENY pending_objection_window</td><td class="mono"></td><td class="num">$0.0000</td><td class="num">0.0002 ZEC</td><td class="num">$0.00</td></tr>
+<tr><td>INV-101</td><td>ALLOW</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/efa0d34ed3a0d0c9a027102acf4b4d286718d48a8ebb19c3f43d9acd78fa51b2">efa0d34ed3a0…</a></td><td class="num">$0.0000</td><td class="num">0.0002 ZEC</td><td class="num">$0.00</td></tr>
+<tr><td>INV-106</td><td>DENY split_payment</td><td class="mono"></td><td class="num">$0.0003</td><td class="num">0.0002 ZEC</td><td class="num">$1.69</td></tr>
+<tr><td>INV-106</td><td>DENY split_payment</td><td class="mono"></td><td class="num">$0.0003</td><td class="num">0.0002 ZEC</td><td class="num">$1.71</td></tr>
+<tr><td>INV-102</td><td>ALLOW</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/d51a196feccce6c741c16244c8a6917f5ba8cd413296c5225324f944d12ed888">d51a196feccc…</a></td><td class="num">$0.0003</td><td class="num">0.0002 ZEC</td><td class="num">$1.74</td></tr>
+<tr><td>INV-105</td><td>DENY treasury_paused</td><td class="mono"></td><td class="num">$0.0003</td><td class="num">0.0002 ZEC</td><td class="num">$1.69</td></tr>
+<tr><td>INV-106</td><td>DENY split_payment</td><td class="mono"></td><td class="num">$0.0003</td><td class="num">0.0002 ZEC</td><td class="num">$1.74</td></tr>
+<tr><td>INV-105</td><td>ALLOW</td><td class="mono"><a href="https://testnet.zcashexplorer.app/transactions/689ee69cd2ce2776216637f777137f3761827904ade30821c1b16f6e36c2621d">689ee69cd2ce…</a></td><td class="num">$0.0003</td><td class="num">0.0002 ZEC</td><td class="num">$1.71</td></tr>
+<tr><td>INV-106</td><td>DENY vetoed_by_members,split_payment</td><td class="mono"></td><td class="num">$0.0004</td><td class="num">0.0002 ZEC</td><td class="num">$1.79</td></tr>
+</table>
+<h2>Appendix: full transaction ids</h2>
+<div class="mono small">2026-12-20 8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca</div>
+<div class="mono small">2026-12-20 1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a</div>
+<div class="mono small">2026-12-20 efa0d34ed3a0d0c9a027102acf4b4d286718d48a8ebb19c3f43d9acd78fa51b2</div>
+<div class="mono small">2026-12-20 e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac</div>
+<div class="mono small">2026-12-20 e8b0fb3d3fa732263a3d7b041918a6313ebb22a1649b84cddb8e5f7ee2d903fc</div>
+<div class="mono small">2026-12-20 d51a196feccce6c741c16244c8a6917f5ba8cd413296c5225324f944d12ed888</div>
+<div class="mono small">2026-12-20 8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6</div>
+<div class="mono small">2026-12-20 689ee69cd2ce2776216637f777137f3761827904ade30821c1b16f6e36c2621d</div>
+<div class="disc">Bookkeeping export for your accountant, generated from the wallet's viewing key. It is not a tax return, not a tax calculation and not tax advice; it makes no claim of compliance with any tax regime. Counterparties of incoming shielded payments are not visible on chain; outgoing ones are labelled only when the address is known to the wallet owner. Fiat columns use the CoinGecko daily ZEC price for the UTC day of the block.</div>
+</body></html>

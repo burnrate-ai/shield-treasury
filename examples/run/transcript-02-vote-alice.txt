@@ -1,0 +1,4 @@
+[2026-12-20T15:18:45.883Z] customer wallet: syncing
+  memo alice:yes:v1  st1 yes 7a178bd39ad61813 alice waTeqxHrWBhwq2QHrrejXwoTOkXar…
+  sent 1 signed memo(s) in one shielded tx: 1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a
+  https://testnet.zcashexplorer.app/transactions/1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a

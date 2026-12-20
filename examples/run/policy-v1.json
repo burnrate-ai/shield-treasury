@@ -1,0 +1,38 @@
+{
+  "budgetHash": "7a178bd39ad618134def4c63249f863ff115386955b09ee9080b86513463e86a",
+  "approvedBy": [
+    "8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca",
+    "8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca",
+    "1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a"
+  ],
+  "validUntil": "2026-12-27T00:00:00Z",
+  "policy": {
+    "network": "test",
+    "allowlist": [
+      {
+        "name": "catering:Campus Coffee",
+        "address": "utest1vl5aljevadekw3u0wxn3qum8tk7y2640j209qw6jhgs5hw3v430vm9y89sqw8nxeqpdmcapsym6hcu9g2a5wrvste02zfqhgkdg4m8vssgtqy5cp37mydhhwqq79mwt095nveexkpwkvcxnzchal9u2ls7raksc7ezd50h2v7lds367zan2nv4adhg7f2v3g9xddkzkdpn3uscralnu",
+        "maxPerPayment": "0.003"
+      },
+      {
+        "name": "hall:Hall owner",
+        "address": "utest19gcqkx2tu602dfer802n24j40f858s5mu0n5gsanzlkmnd7gktk99mn8ek38hgqqvt55wv0668vsr4jvtk85xkv2wvvgjrclhyhpeakx8xe58m4fdgma7edw33utm5n0uk6xuc9p730q74seg0qvpkenuwqlz3q6zjdsmslpfdh35vqjnmspntgcqkw7qrqmku8e7a44a63yqepwkgq",
+        "maxPerPayment": "0.004"
+      }
+    ],
+    "limits": {
+      "perPayment": "0.004",
+      "perRequest": "0.004",
+      "perSession": "0.009",
+      "maxRecipientsPerRequest": 1,
+      "maxPaymentsPerWindow": 10,
+      "windowSeconds": 600
+    },
+    "memo": {
+      "denyPatterns": []
+    },
+    "trustedOrigins": [
+      "agent"
+    ]
+  }
+}

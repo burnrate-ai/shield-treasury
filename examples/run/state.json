@@ -1,0 +1,148 @@
+{
+  "tip": 4766272,
+  "budgets": [
+    {
+      "budgetHash": "7a178bd39ad618134def4c63249f863ff115386955b09ee9080b86513463e86a",
+      "id": "winter-meetup-2026",
+      "version": 1,
+      "yes": 3,
+      "no": 0,
+      "approved": true,
+      "approvedBy": [
+        "8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca",
+        "8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca",
+        "1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a"
+      ],
+      "voters": {
+        "carol": "yes",
+        "bob": "yes",
+        "alice": "yes"
+      },
+      "approvedAt": 4766224
+    },
+    {
+      "budgetHash": "99b59e95ebdcef34db658bc1634047ec91c29fa5a0df276439f7bcdbed9cdccd",
+      "id": "winter-meetup-2026-amended",
+      "version": 2,
+      "yes": 0,
+      "no": 0,
+      "approved": false,
+      "approvedBy": [],
+      "voters": {}
+    }
+  ],
+  "pauses": [
+    {
+      "txid": "e8b0fb3d3fa732263a3d7b041918a6313ebb22a1649b84cddb8e5f7ee2d903fc",
+      "memberId": "alice",
+      "reason": "vendor-invoice-looks-wrong",
+      "height": 4766255,
+      "expiresAt": 4766303,
+      "confirms": [],
+      "lifts": [
+        "alice",
+        "carol",
+        "bob"
+      ],
+      "confirmed": false,
+      "lifted": true
+    }
+  ],
+  "objections": {
+    "c9c35dba99dc966a077e901c01987b7368143348b0b2c6b55788fad00d9a329c": [
+      {
+        "memberId": "bob",
+        "txid": "e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac",
+        "height": 4766245
+      },
+      {
+        "memberId": "carol",
+        "txid": "e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac",
+        "height": 4766245
+      }
+    ]
+  },
+  "records": [
+    {
+      "txid": "8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca",
+      "height": 4766223,
+      "kind": "yes",
+      "subject": "7a178bd39ad61813",
+      "memberId": "carol",
+      "status": "counted"
+    },
+    {
+      "txid": "8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca",
+      "height": 4766223,
+      "kind": "yes",
+      "subject": "7a178bd39ad61813",
+      "memberId": "bob",
+      "status": "counted"
+    },
+    {
+      "txid": "8af70ed591fd0adcb97e7862c8d0aba4444dbecbd3f24aa6821db135e6c910ca",
+      "height": 4766223,
+      "kind": "yes",
+      "subject": "7a178bd39ad61813",
+      "memberId": "carol",
+      "status": "bad_signature"
+    },
+    {
+      "txid": "1214694747a099c73f5a2d95a183309b9ebe3ec675f196e736a5385ce5e6644a",
+      "height": 4766224,
+      "kind": "yes",
+      "subject": "7a178bd39ad61813",
+      "memberId": "alice",
+      "status": "counted"
+    },
+    {
+      "txid": "e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac",
+      "height": 4766245,
+      "kind": "object",
+      "subject": "c9c35dba99dc966a",
+      "memberId": "bob",
+      "status": "counted"
+    },
+    {
+      "txid": "e5f0f2f9eb6fdf8dd32f93bc03459f621166ecb19483f40acedbb97579bcfdac",
+      "height": 4766245,
+      "kind": "object",
+      "subject": "c9c35dba99dc966a",
+      "memberId": "carol",
+      "status": "counted"
+    },
+    {
+      "txid": "e8b0fb3d3fa732263a3d7b041918a6313ebb22a1649b84cddb8e5f7ee2d903fc",
+      "height": 4766255,
+      "kind": "freeze",
+      "subject": "vendor-invoice-looks-wrong",
+      "memberId": "alice",
+      "status": "counted"
+    },
+    {
+      "txid": "8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6",
+      "height": 4766260,
+      "kind": "lift",
+      "subject": "e8b0fb3d3fa73226",
+      "memberId": "alice",
+      "status": "counted"
+    },
+    {
+      "txid": "8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6",
+      "height": 4766260,
+      "kind": "lift",
+      "subject": "e8b0fb3d3fa73226",
+      "memberId": "carol",
+      "status": "counted"
+    },
+    {
+      "txid": "8a193c8d36341f0088c65a7d23d352941f44438909d83dd6730826dd0df383a6",
+      "height": 4766260,
+      "kind": "lift",
+      "subject": "e8b0fb3d3fa73226",
+      "memberId": "bob",
+      "status": "counted"
+    }
+  ],
+  "active": "7a178bd39ad618134def4c63249f863ff115386955b09ee9080b86513463e86a"
+}

@@ -1,0 +1,1 @@
+Sun Dec 20 15:27:56 UTC 2026 window raised 3->10 blocks after INV-106 objections mined at 4766245 (queue start 4766241); no decision had used the window end yet

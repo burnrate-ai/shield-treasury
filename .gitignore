@@ -12,3 +12,4 @@ out/
 web/dist/
 .vercel/
 site/.vercel/
+site/

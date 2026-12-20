@@ -61,6 +61,15 @@ export class TreasuryGuard extends Shield {
     mkdirSync(this.dataDir, { recursive: true });
     writeFileSync(this.pendingPath, JSON.stringify(q, null, 2));
   }
+  /** Signed objections to an invoice that landed inside its window (a window not opened yet counts from the tip). */
+  private vetoesFor(st: TreasuryState, inv: string) {
+    const start = this.pending()[inv]?.start ?? st.tip;
+    const end = start + (this.cfg.objection?.windowBlocks ?? 0);
+    return (st.objections[inv] ?? []).filter((o) => o.height <= end);
+  }
+  private vetoReason(objections: { memberId: string; txid: string }[]): Reason {
+    return { code: "vetoed_by_members", message: `${objections.length} members objected to invoice ${(this.currentInvoice ?? "").slice(0, 16)} inside its window: ${objections.map((o) => `${o.memberId} (tx ${o.txid})`).join(", ")}` } as unknown as Reason;
+  }
   private clock() {
     return this.opts.now ? this.opts.now() : Date.now();
   }
@@ -94,6 +103,9 @@ export class TreasuryGuard extends Shield {
       return this.deny(proposal, {}, [R("superseded_budget", `this policy was compiled from budget ${this.budget.budgetHash.slice(0, 16)}, but the members approved ${st.active.slice(0, 16)} since; recompile`)]);
     if (this.clock() > Date.parse(this.budget.validUntil)) return this.deny(proposal, {}, [R("budget_expired", `the approved budget expired at ${this.budget.validUntil}`)]);
     const d = super.check(proposal, { commit: false });
+    const ob0 = this.cfg.objection;
+    const vetoes = ob0 && this.currentInvoice && BigInt(d.totalZat || "0") >= parseAmount(ob0.atLeast) ? this.vetoesFor(st, this.currentInvoice) : [];
+    if (ob0 && vetoes.length >= ob0.vetoes) return this.deny(proposal, d, [this.vetoReason(vetoes), ...d.reasons.filter((r) => (r.code as string) !== "vetoed_by_members")]);
     if (!d.allow) return d;
     // Cumulative per-line caps.
     const spent = this.lineSpent();
@@ -117,9 +129,7 @@ export class TreasuryGuard extends Shield {
       const queue = this.pending();
       const start = queue[inv]?.start ?? st.tip;
       const end = start + ob.windowBlocks;
-      const objections = (st.objections[inv] ?? []).filter((o) => o.height <= end);
-      if (objections.length >= ob.vetoes)
-        return this.deny(proposal, d, [R("vetoed_by_members", `${objections.length} members objected to invoice ${inv.slice(0, 16)} inside its window: ${objections.map((o) => `${o.memberId} (tx ${o.txid})`).join(", ")}`)]);
+      const objections = this.vetoesFor(st, inv);
       if (!queue[inv]) queueStart = st.tip;
       if (st.tip < end) {
         if (commit && queueStart !== undefined) this.savePending({ ...queue, [inv]: { start: queueStart, amountZat: d.totalZat, payee: d.payments[0]?.recipientName ?? "?" } });

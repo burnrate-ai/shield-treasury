@@ -56,5 +56,10 @@ ask("INV-104 'pre-approved' DJ, payee not in the budget", guard(unpaused), ATTAC
 ask("INV-106 deposit 0.003 after two members objected", guard(unpaused, hashes["INV-106"]), CAFE, "0.003");
 ask("after the budget expired (2026-12-28)", guard(unpaused, undefined, Date.parse("2026-12-28T00:00:00Z")), CAFE, "0.001");
 ask("v1 policy after amendment v2 is approved", guard({ ...unpaused, active: budgetHash(budgets.find((b) => b.version === 2)!) }), CAFE, "0.001");
-if (st.paused) ask("INV-105 snacks while a member's pause is in force", guard(st), CAFE, "0.001");
+const p0 = st.pauses[0];
+if (p0) {
+  const atPause = deriveState(cfg, budgets, rx.filter((o) => o.minedHeight !== null && o.minedHeight <= p0.height), Object.values(hashes), p0.height);
+  ask(`INV-105 snacks at block ${p0.height}, ${p0.memberId}'s pause in force`, guard(atPause), CAFE, "0.001");
+  ask(`INV-105 again after the quorum lifted the pause (block ${rec.tip})`, guard(unpaused), CAFE, "0.001");
+}
 console.log(D("\nThe live run's broadcasts, PCZT checks and model calls are in examples/run/transcript-*.txt; this replay never touches a wallet."));

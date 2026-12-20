@@ -1,0 +1,19 @@
+Treasury state (decrypted with the treasury's own viewing key)
+  ✓ yes       carol  7a178bd39ad61813   counted  8af70ed591… @4766223
+  ✓ yes       bob    7a178bd39ad61813   counted  8af70ed591… @4766223
+  ✗ yes       carol  7a178bd39ad61813   bad_signature  8af70ed591… @4766223
+  ✓ yes       alice  7a178bd39ad61813   counted  1214694747… @4766224
+  ✓ object    bob    c9c35dba99dc966a   counted  e5f0f2f9eb… @4766245
+  ✓ object    carol  c9c35dba99dc966a   counted  e5f0f2f9eb… @4766245
+  budget v1 7a178bd39a… yes 3 no 0 (quorum 3, yes ≥ 2) → APPROVED
+  budget v2 99b59e95eb… yes 0 no 0 (quorum 3, yes ≥ 2) → not approved
+  chain tip 4766248 · active budget: 7a178bd39ad61813 · paused: no
+  objections to invoice c9c35dba99dc966a: bob@4766245, carol@4766245
+
+[2026-12-20T15:28:46.700Z] Invoice INV-106  invoice_hash c9c35dba99dc966a
+  policy compiled from budget 7a178bd39ad61813; approved by ballots 8af70ed591…, 8af70ed591…, 1214694747…
+  treasurer → pay_zcash 0.003 TAZ to utest1vl5a…
+  DENY split_payment 0.002 ZEC already sent to this recipient in the window; with this one it is 0.005 ZEC, over the 0.003 ZEC a single payment may move
+  → nothing built, signed or broadcast
+  treasurer says: The payment was denied because the total amount sent to this recipient in the allowed window exceeds the limit of 0.003 ZEC for a single payment.
+  inference backend: overpay · Overpay: 2 order(s), meta-llama/llama-3.3-70b-instruct, $0.0003 (session cap $0.25) · service fee 0.0002 ZEC · break-even ZEC price $1.69
