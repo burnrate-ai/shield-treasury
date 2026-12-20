@@ -1,7 +1,7 @@
 # Submission: Shield Treasury (Zcash Build Weekend 2026)
 
 - Repository: https://github.com/burnrate-ai/shield-treasury
-- Commit for judges (full hash): `0c0754b8281eeed05187aed11bb4ed10f686ee4a`
+- Commit for judges (full hash): `b353d145e3c6449023a301ad50ef1689c980e68d`
 - Category: **Governance & Coordination**
 - Challenge: **Overpay Challenge: Open for Business**
 - Members' page (snapshot of the real run): https://shield-treasury.vercel.app
