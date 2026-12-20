@@ -1,0 +1,33 @@
+{
+  "id": "chess-club-astana",
+  "name": "Chess Club Astana treasury",
+  "network": "test",
+  "address": "utest162yywhndr6rskcha4segz7qulu0frrvtd24e3cdcwq9pgqrw5x69cw0nfj6ya2nagtp0ykhdsvhdav28zzmpwkrqct82n705dfssav5ur3gpns80eqadf3zkpfxvf6ynz377zv0l78rnaeqqc7em7nc0ry8557228zx73npathcpwqv9rtqafgy8d5s6d5py3l5h7fe367wkgkur79k",
+  "members": [
+    {
+      "id": "alice",
+      "name": "Alice",
+      "publicKey": "PdmiZgg1m9h1mM26_ya2LWb6kLbkyulhZCbOlC6CRSM"
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "publicKey": "0ayjKD8ed_cCfy7fURDbViVAxZU42mRQMRIlIp8Th38"
+    },
+    {
+      "id": "carol",
+      "name": "Carol",
+      "publicKey": "KvbpazvrUP6gGG-A4M2LoQtQ9jgCYFFxr75CR29xWD0"
+    }
+  ],
+  "quorum": 3,
+  "yesThreshold": 2,
+  "pause": {
+    "blocks": 48
+  },
+  "objection": {
+    "atLeast": "0.003",
+    "windowBlocks": 10,
+    "vetoes": 2
+  }
+}

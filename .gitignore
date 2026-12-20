@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wallet/
+.shield/
+*.pczt
+*.log
+.env
+.members/
+.treasury/
+out/tmp/
+out/
+web/dist/
+.vercel/
+site/.vercel/

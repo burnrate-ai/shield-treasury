@@ -1,0 +1,25 @@
+{
+  "treasury": "chess-club-astana",
+  "id": "winter-meetup-2026-amended",
+  "version": 2,
+  "title": "Amendment: catering total raised to 0.006, hall unchanged",
+  "lines": [
+    {
+      "id": "catering",
+      "payee": "Campus Coffee",
+      "address": "utest1vl5aljevadekw3u0wxn3qum8tk7y2640j209qw6jhgs5hw3v430vm9y89sqw8nxeqpdmcapsym6hcu9g2a5wrvste02zfqhgkdg4m8vssgtqy5cp37mydhhwqq79mwt095nveexkpwkvcxnzchal9u2ls7raksc7ezd50h2v7lds367zan2nv4adhg7f2v3g9xddkzkdpn3uscralnu",
+      "maxPerPayment": "0.003",
+      "total": "0.006"
+    },
+    {
+      "id": "hall",
+      "payee": "Hall owner",
+      "address": "utest19gcqkx2tu602dfer802n24j40f858s5mu0n5gsanzlkmnd7gktk99mn8ek38hgqqvt55wv0668vsr4jvtk85xkv2wvvgjrclhyhpeakx8xe58m4fdgma7edw33utm5n0uk6xuc9p730q74seg0qvpkenuwqlz3q6zjdsmslpfdh35vqjnmspntgcqkw7qrqmku8e7a44a63yqepwkgq",
+      "maxPerPayment": "0.004",
+      "total": "0.004"
+    }
+  ],
+  "totalCap": "0.010",
+  "validUntil": "2026-12-27T00:00:00Z",
+  "inferenceCapCents": 10
+}

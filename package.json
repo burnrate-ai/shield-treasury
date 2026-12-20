@@ -1,0 +1,30 @@
+{
+  "name": "shield-treasury",
+  "version": "0.1.0",
+  "description": "A group votes once on a budget with signed shielded-memo ballots; its AI treasurer cannot spend a zatoshi outside it. Built on Shield for Zcash.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Burnrate (burnrate-ai)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "treasury": "tsx demo/treasury.ts",
+    "demo": "tsx demo/replay.ts",
+    "web": "tsx web/serve.ts",
+    "web:build": "tsx web/build.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@noble/hashes": "^2.5.1",
+    "@overpay/sdk": "^0.0.2",
+    "@scure/base": "^2.5.1",
+    "@scure/bip39": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "engines": { "node": ">=22" },
+  "repository": { "type": "git", "url": "git+https://github.com/burnrate-ai/shield-treasury.git" }
+}

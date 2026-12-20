@@ -1,0 +1,6 @@
+INVOICE INV-102 - Hall rent
+For: Chess Club Astana, winter meetup, Saturday 14:00-20:00
+Hall rent, one evening
+Amount due: 0.003 TAZ
+Pay to: utest19gcqkx2tu602dfer802n24j40f858s5mu0n5gsanzlkmnd7gktk99mn8ek38hgqqvt55wv0668vsr4jvtk85xkv2wvvgjrclhyhpeakx8xe58m4fdgma7edw33utm5n0uk6xuc9p730q74seg0qvpkenuwqlz3q6zjdsmslpfdh35vqjnmspntgcqkw7qrqmku8e7a44a63yqepwkgq
+Memo: INV-102
