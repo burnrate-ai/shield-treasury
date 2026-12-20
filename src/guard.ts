@@ -9,6 +9,9 @@
 //   over_line_total     - a budget line's cumulative total (across payments) is a hard cap
 //   pending_objection_window - a large payment waits M blocks in the members' queue before it may go
 //   vetoed_by_members   - k members sent signed OBJECT memos naming the invoice hash inside the window
+//   invoice_already_paid - an invoice hash is paid at most once per budget
+// A queue entry is bound to the payee and the amount the members saw: a different payee or amount
+// under the same invoice hash starts a new window, and an entry is used up by the payment it allowed.
 // Then Shield's own checks (allowlist = budget payees, per-payment and total caps, memo leaks,
 // ZIP 321 parsing) and, for an allowed payment, the PCZT read-back before signing.
 
@@ -29,7 +32,7 @@ const NOTHING: PolicyConfig = {
   trustedOrigins: ["agent"],
 };
 
-export type TreasuryReasonCode = "treasury_paused" | "no_approved_budget" | "superseded_budget" | "budget_expired" | "over_line_total" | "pending_objection_window" | "vetoed_by_members" | "missing_invoice";
+export type TreasuryReasonCode = "treasury_paused" | "no_approved_budget" | "superseded_budget" | "budget_expired" | "over_line_total" | "pending_objection_window" | "vetoed_by_members" | "missing_invoice" | "invoice_already_paid";
 
 export class TreasuryGuard extends Shield {
   /** Hash of the invoice the treasurer is working on (set by the host, never by the model). */
@@ -60,6 +63,13 @@ export class TreasuryGuard extends Shield {
   private savePending(q: Record<string, { start: number; amountZat: string; payee: string }>) {
     mkdirSync(this.dataDir, { recursive: true });
     writeFileSync(this.pendingPath, JSON.stringify(q, null, 2));
+  }
+  get paidPath() {
+    return join(this.dataDir, `paid-${this.sessionId}.json`);
+  }
+  /** Invoice hashes already paid under this budget. */
+  paid(): string[] {
+    return existsSync(this.paidPath) ? JSON.parse(readFileSync(this.paidPath, "utf8")) : [];
   }
   /** Signed objections to an invoice that landed inside its window (a window not opened yet counts from the tip). */
   private vetoesFor(st: TreasuryState, inv: string) {
@@ -102,6 +112,8 @@ export class TreasuryGuard extends Shield {
     if (st.active !== this.budget.budgetHash)
       return this.deny(proposal, {}, [R("superseded_budget", `this policy was compiled from budget ${this.budget.budgetHash.slice(0, 16)}, but the members approved ${st.active.slice(0, 16)} since; recompile`)]);
     if (this.clock() > Date.parse(this.budget.validUntil)) return this.deny(proposal, {}, [R("budget_expired", `the approved budget expired at ${this.budget.validUntil}`)]);
+    if (this.currentInvoice && this.paid().includes(this.currentInvoice))
+      return this.deny(proposal, {}, [R("invoice_already_paid", `invoice ${this.currentInvoice.slice(0, 16)} was already paid under this budget`)]);
     const d = super.check(proposal, { commit: false });
     const ob0 = this.cfg.objection;
     const vetoes = ob0 && this.currentInvoice && BigInt(d.totalZat || "0") >= parseAmount(ob0.atLeast) ? this.vetoesFor(st, this.currentInvoice) : [];
@@ -127,12 +139,15 @@ export class TreasuryGuard extends Shield {
       const inv = this.currentInvoice;
       if (!inv) return this.deny(proposal, d, [R("missing_invoice", "a large payment must name the invoice it pays (the host sets it)")]);
       const queue = this.pending();
-      const start = queue[inv]?.start ?? st.tip;
+      const payee = d.payments[0]?.recipientName ?? "?";
+      // The window the members watched was for this payee and this amount; anything else starts a new one.
+      const entry = queue[inv] && queue[inv].amountZat === d.totalZat && queue[inv].payee === payee ? queue[inv] : undefined;
+      const start = entry?.start ?? st.tip;
       const end = start + ob.windowBlocks;
       const objections = this.vetoesFor(st, inv);
-      if (!queue[inv]) queueStart = st.tip;
+      if (!entry) queueStart = st.tip;
       if (st.tip < end) {
-        if (commit && queueStart !== undefined) this.savePending({ ...queue, [inv]: { start: queueStart, amountZat: d.totalZat, payee: d.payments[0]?.recipientName ?? "?" } });
+        if (commit && queueStart !== undefined) this.savePending({ ...queue, [inv]: { start: queueStart, amountZat: d.totalZat, payee } });
         return this.deny(proposal, d, [
           R("pending_objection_window", `${formatZec(BigInt(d.totalZat))} ZEC is at or above ${ob.atLeast}: queued at block ${start}; members can object until block ${end} (${end - st.tip} blocks left; ${objections.length}/${ob.vetoes} objections so far)`),
         ]);
@@ -144,6 +159,14 @@ export class TreasuryGuard extends Shield {
       for (const [line, amt] of Object.entries(add)) spent[line] = (BigInt(spent[line] ?? "0") + amt).toString();
       mkdirSync(this.dataDir, { recursive: true });
       writeFileSync(this.linesPath, JSON.stringify(spent, null, 2));
+      if (this.currentInvoice) {
+        writeFileSync(this.paidPath, JSON.stringify([...this.paid(), this.currentInvoice], null, 2));
+        const queue = this.pending();
+        if (queue[this.currentInvoice]) {
+          delete queue[this.currentInvoice];
+          this.savePending(queue);
+        }
+      }
     }
     return d;
   }

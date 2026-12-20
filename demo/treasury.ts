@@ -223,9 +223,11 @@ async function pay(ids: string[]) {
   const token = process.env.OVERPAY_API_KEY;
   if (!token) throw new Error("OVERPAY_API_KEY is not set");
   const overpay = new Client({ baseUrl: OVERPAY_BASE_URL, token });
-  const st = await state();
+  let st = await state();
   let broadcast = false;
-  for (const id of ids) {
+  for (const [n, id] of ids.entries()) {
+    // Re-read the chain before every invoice: a pause or an objection mined mid-batch must count.
+    if (n > 0) st = computeState();
     const text = invoiceText(id);
     const h = invoiceHash(text);
     console.log(B(`\n[${ts()}] Invoice ${id}`) + D(`  invoice_hash ${h.slice(0, 16)}`));

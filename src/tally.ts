@@ -70,7 +70,8 @@ export function deriveState(cfg: TreasuryConfig, budgets: Budget[], received: Re
   const members = new Map(cfg.members.map((m) => [m.id, m]));
   const st: TreasuryState = {
     tip,
-    budgets: budgets.map((b) => ({ budgetHash: hashOf(b), id: b.id, version: b.version ?? 1, yes: 0, no: 0, approved: false, approvedBy: [], voters: {} })),
+    // A budget written for another treasury is never votable here.
+    budgets: budgets.filter((b) => b.treasury === cfg.id).map((b) => ({ budgetHash: hashOf(b), id: b.id, version: b.version ?? 1, yes: 0, no: 0, approved: false, approvedBy: [], voters: {} })),
     pauses: [],
     objections: {},
     records: [],
@@ -111,7 +112,8 @@ export function deriveState(cfg: TreasuryConfig, budgets: Budget[], received: Re
         tally.yes++;
         tally.approvedBy.push(o.txid);
       } else tally.no++;
-      if (!tally.approved && tally.yes + tally.no >= cfg.quorum && tally.yes >= cfg.yesThreshold) {
+      // Quorum of valid ballots, at least yesThreshold YES, and YES must outnumber NO (a minority can never approve).
+      if (!tally.approved && tally.yes + tally.no >= cfg.quorum && tally.yes >= cfg.yesThreshold && tally.yes > tally.no) {
         tally.approved = true;
         tally.approvedAt = h;
       }

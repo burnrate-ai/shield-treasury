@@ -239,3 +239,68 @@ test("DENY superseded_budget: an approved amendment replaces the policy a treasu
   const d2 = g2.check(pay(CAFE, "0.0029"));
   assert.ok(d2.allow, JSON.stringify(d2.reasons)); // v2 raised catering to 0.006
 });
+
+// ---------------- found in review: regressions ----------------
+
+test("tally: a YES minority never approves, even when quorum and the YES threshold are met", () => {
+  const dave = newMemberKey();
+  const eve = newMemberKey();
+  const five: TreasuryConfig = { ...cfg, members: [...cfg.members, { id: "dave", name: "dave", publicKey: dave.publicKey }, { id: "eve", name: "eve", publicKey: eve.publicKey }] };
+  const m = (pem: string, id: string, kind: Kind, h: number): ReceivedOutput => ({ txid: (n++).toString(16).padStart(64, "0"), index: 0, minedHeight: h, valueZat: 1000n, memo: encodeMemoText(signMemo(pem, "club", kind, H1, id)) });
+  const rx = [m(keys.alice.privatePem, "alice", "no", 100), m(keys.bob.privatePem, "bob", "no", 101), m(keys.carol.privatePem, "carol", "no", 102), m(dave.privatePem, "dave", "yes", 103), m(eve.privatePem, "eve", "yes", 104)];
+  const t = deriveState(five, [v1], rx, [], 200).budgets[0];
+  assert.deepEqual([t.yes, t.no, t.approved], [2, 3, false]);
+});
+
+test("tally: a budget written for another treasury is not votable here", () => {
+  const foreign: Budget = { ...v1, treasury: "other-club" };
+  const st = deriveState(cfg, [foreign], votes(budgetHash(foreign)), [], 200);
+  assert.equal(st.budgets.length, 0);
+  assert.equal(st.active, undefined);
+  assert.ok(st.records.every((r) => r.status === "unknown_subject"));
+});
+
+test("objection window is bound to the payee and amount the members saw: changing either restarts it", () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "st-"));
+  assert.deepEqual(codes(guard(votes(H1), { invoice: INV, tip: 200, dataDir }), HALL, "0.003"), ["pending_objection_window"]);
+  // window over (203): a bigger amount, or another approved payee, under the same invoice hash must wait again
+  const bigger = guard(votes(H1), { invoice: INV, tip: 203, dataDir }).check(pay(HALL, "0.004"));
+  assert.deepEqual(bigger.reasons.map((r) => r.code as string), ["pending_objection_window"]);
+  assert.match(bigger.reasons[0].message, /queued at block 203; members can object until block 206/);
+  assert.deepEqual(codes(guard(votes(H1), { invoice: INV, tip: 205, dataDir }), CAFE, "0.003"), ["pending_objection_window"]);
+  // the entry now describes CAFE 0.003 queued at 205; exactly that goes through at 208
+  assert.deepEqual(codes(guard(votes(H1), { invoice: INV, tip: 207, dataDir }), CAFE, "0.003"), ["pending_objection_window"]);
+  assert.ok(guard(votes(H1), { invoice: INV, tip: 208, dataDir }).check(pay(CAFE, "0.003")).allow);
+});
+
+test("DENY invoice_already_paid: one invoice hash is paid once (large or small), and its queue entry is used up", () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "st-"));
+  guard(votes(H1), { invoice: INV, tip: 200, dataDir }).check(pay(HALL, "0.003"));
+  const g = guard(votes(H1), { invoice: INV, tip: 203, dataDir });
+  assert.ok(g.check(pay(HALL, "0.003")).allow);
+  assert.deepEqual(g.pending(), {});
+  later();
+  assert.deepEqual(codes(guard(votes(H1), { invoice: INV, tip: 204, dataDir }), HALL, "0.001"), ["invoice_already_paid"]);
+  const small = guard(votes(H1), { invoice: INV2, tip: 204, dataDir });
+  assert.ok(small.check(pay(CAFE, "0.001")).allow);
+  later();
+  assert.deepEqual(codes(small, CAFE, "0.001"), ["invoice_already_paid"]);
+  // a dry run (commit: false) records nothing
+  const dry = guard(votes(H1), { invoice: "ef".repeat(32), tip: 204 });
+  assert.ok(dry.check(pay(CAFE, "0.001"), { commit: false }).allow);
+  assert.ok(dry.check(pay(CAFE, "0.001"), { commit: false }).allow);
+});
+
+test("objections count once per member, and a replayed objection memo adds nothing", () => {
+  const o = memo("bob", "object", INV, "bob", 201);
+  const st = derive([...votes(H1), o, { ...o, txid: "f".repeat(64), minedHeight: 202 }, memo("bob", "object", INV, "bob", 202)], 210);
+  assert.equal(st.objections[INV].length, 1);
+  assert.equal(st.records.filter((r) => r.kind === "object" && r.status === "duplicate").length, 2);
+});
+
+test("a vote memo replayed in a later transaction is a duplicate, and a NO cannot be flipped by a later YES", () => {
+  const no = memo("carol", "no", H1, "carol", 100);
+  const st = derive([memo("alice", "yes", H1, "alice", 100), no, { ...no, txid: "e".repeat(64), minedHeight: 105 }, memo("carol", "yes", H1, "carol", 106), memo("bob", "yes", H1, "bob", 107)]);
+  const t = st.budgets.find((b) => b.budgetHash === H1)!;
+  assert.deepEqual([t.yes, t.no, t.voters.carol], [2, 1, "no"]);
+});
