@@ -208,7 +208,7 @@ npm run web                                                  # member app from o
 ## Testing
 
 ```bash
-npm test          # 25 tests, no network, no keys
+npm test          # 28 tests, no network, no keys
 npm run typecheck
 npm run demo      # offline replay of the recorded run
 ```
