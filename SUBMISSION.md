@@ -4,7 +4,7 @@
 - Commit for judges (full hash): `b353d145e3c6449023a301ad50ef1689c980e68d`
 - Category: **Governance & Coordination**
 - Challenge: **Overpay Challenge: Open for Business**
-- Members' page (snapshot of the real run): https://shield-treasury.vercel.app
+- Member app (vote, pause, object, propose; dashboard is a snapshot of the real run): https://shield-treasury.vercel.app · audit report: https://shield-treasury.vercel.app/audit.html
 - Recorded testnet run and video: made at commit `c568f1a`; the later commit adds review fixes, tests and the Overpay evidence table (same run data)
 - Video: `shield-treasury.mp4` (2:22)
 - Team: Kenzhebaev Talap (sole developer)
@@ -21,4 +21,4 @@ Overpay: the treasurer buys inference through Overpay (Llama 3.3 70B, 15 orders,
 
 Governance & Coordination · Overpay: Open for Business
 Repo: https://github.com/burnrate-ai/shield-treasury
-Site: https://shield-treasury.vercel.app
+Member app: https://shield-treasury.vercel.app

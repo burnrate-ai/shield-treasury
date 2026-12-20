@@ -2,7 +2,7 @@
 import { createServer } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
 import { join, normalize } from "node:path";
-import { build } from "./build.js";
+import { buildApp as build } from "./build-app.js";
 
 const PORT = Number(process.env.PORT ?? 8787);
 createServer((req, res) => {

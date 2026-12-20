@@ -42,7 +42,7 @@ const reason = (c: string) => REASONS[c] ?? c.replace(/_/g, " ");
 
 type Ev = Record<string, any>;
 
-export function build(runDir = existsSync("out/run/state.json") ? "out/run" : "examples/run", outDir = "web/dist") {
+export function build(runDir = existsSync("out/run/state.json") ? "out/run" : "examples/run", outDir = "web/dist", page = "index.html") {
   const j = <T>(p: string): T => JSON.parse(readFileSync(p, "utf8")) as T;
   const cfg = j<TreasuryConfig & { address: string }>("treasury/treasury.json");
   const budgets = readdirSync("treasury").filter((f) => /^budget-v\d+\.json$/.test(f)).sort().map((f) => j<Budget>(join("treasury", f)));
@@ -322,7 +322,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <title>Shield Treasury · ${esc(cfg.name)}</title>
 <meta name="description" content="A club votes once on a budget; its AI treasurer cannot spend a zatoshi outside it. Zcash testnet prototype.">
 <style>${css}</style></head><body>
-<nav><div class="wrap"><a class="logo" href="#top">${logo}Shield Treasury</a><a class="nl" href="#budget">Budget</a><a class="nl" href="#members">Members</a><a class="nl" href="#timeline">Timeline</a><a class="nl" href="#invoices">Invoices</a><a class="nl" href="#policy">Policy</a><a class="nl" href="#books">Books</a><a class="nl gh" href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top">${logo}Shield Treasury</a><a class="nl" href="./">← Member app</a><a class="nl" href="#budget">Budget</a><a class="nl" href="#members">Members</a><a class="nl" href="#timeline">Timeline</a><a class="nl" href="#invoices">Invoices</a><a class="nl" href="#policy">Policy</a><a class="nl" href="#books">Books</a><a class="nl gh" href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a></div></nav>
 <header class="hero" id="top"><div class="wrap">
 <div class="eyebrow">${esc(cfg.name)} · members' view</div>
 <h1>A club votes once on a budget. Its AI treasurer cannot spend a zatoshi outside it.</h1>
@@ -348,9 +348,9 @@ ${otherCards ? `<div class="card"><h3>Other guard checks</h3><div class="small d
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".cp");if(!b)return;var v=b.getAttribute("data-copy");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){b.classList.add("done");setTimeout(function(){b.classList.remove("done")},1200)}).catch(function(){window.prompt("Copy:",v)})});</script>
 </body></html>`;
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "index.html"), html);
+  writeFileSync(join(outDir, page), html);
   for (const f of files) copyFileSync(join(runDir, f), join(outDir, f));
-  return join(outDir, "index.html");
+  return join(outDir, page);
 }
 
 if (process.argv[1]?.endsWith("build.ts")) console.log(`wrote ${build(process.argv[2], process.argv[3])}`);

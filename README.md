@@ -17,7 +17,7 @@ payment goes through the guard before the wallet builds or signs anything.
   capped spend session that is itself a budget line; the books show inference cost per invoice next to the
   service fee.
 - Network: Zcash **testnet** only. License: MIT.
-- Members' page (static snapshot of the real run): https://shield-treasury.vercel.app
+- Member app: https://shield-treasury.vercel.app (vote, pause, object, propose a budget; the dashboard is a snapshot of the recorded testnet run; the full audit report is at [`/audit.html`](https://shield-treasury.vercel.app/audit.html))
 
 ## For judges in 60 seconds
 
@@ -153,13 +153,38 @@ npm ci
 # and OVERPAY_API_KEY (and optionally ANTHROPIC_API_KEY) in .env
 ```
 
+## Member app
+
+https://shield-treasury.vercel.app is what a club member uses. It is a static page (no backend, no
+secrets): it never holds funds or the treasury's keys, and its dashboard is a snapshot of the recorded
+testnet run (block shown in the header), not a live sync.
+
+- **Join:** create an ed25519 member key in the browser (or import the `.pem` from `npm run treasury -- init`),
+  back it up, and send the public key to the treasurer. Demo mode (Alice, Bob, Carol) uses throwaway keys
+  and says so: the treasury would reject those memos as `bad_signature`.
+- **Vote** on budget v1/v2 (changes shown in plain language), **pause payments** with a reason, or **object**
+  to a large queued payment. Each action signs the canonical memo (`st1 <kind> <subject> <member> <sig>`,
+  at most 512 bytes) and shows a ZIP 321 request to the treasury (0.00001 TAZ + memo) as a QR code, an
+  "Open in wallet" link and copy buttons. The member sends it from Zashi, Zingo or Zkool; the treasury
+  counts it once it is mined.
+- **Propose** a new budget: lines, payees, caps, expiry, then canonical JSON + `budget_hash`, a share link
+  and a download for the treasurer.
+- **Treasury, Payments, Books:** spent vs budget per line, objection windows, activity, every ALLOW/DENY
+  with payout txids, AI cost via Overpay (the logged fallback batch shown at $0), CSV/PDF books.
+
+The protocol code is [`web/app/core.ts`](web/app/core.ts); [`test/webapp.test.ts`](test/webapp.test.ts)
+checks that a memo it signs is byte-identical to the CLI's, verifies with `src/ballot.ts`, survives the
+treasury's strict ZIP 321 parser and a QR encode/decode, and is counted by `deriveState`.
+
+![Member app: vote request](docs/app-desktop-vote.png)
+
 ## Running the Project
 
 Without a wallet or keys (replays the recorded testnet run through the same code):
 
 ```bash
 npm run demo                 # tally + every guard decision, from examples/run/received.json
-npm run web -- examples/run  # members' page on http://127.0.0.1:8787
+npm run web -- examples/run  # member app + audit report on http://127.0.0.1:8787
 ```
 
 The live run (testnet, real wallets; this is the exact sequence recorded in `examples/run/transcript-*.txt`):
@@ -177,7 +202,7 @@ npm run treasury -- send customer alice:freeze:vendor-invoice-looks-wrong
 npm run treasury -- pay INV-105                              # DENY treasury_paused
 npm run treasury -- whatif                                   # expiry and superseded-budget decisions
 npm run treasury -- report                                   # CSV + PDF from the view-only wallet
-npm run web                                                  # members' page from out/run
+npm run web                                                  # member app from out/run
 ```
 
 ## Testing

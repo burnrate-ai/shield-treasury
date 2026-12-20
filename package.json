@@ -11,20 +11,28 @@
     "treasury": "tsx demo/treasury.ts",
     "demo": "tsx demo/replay.ts",
     "web": "tsx web/serve.ts",
-    "web:build": "tsx web/build.ts"
+    "web:build": "tsx web/build-app.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
+    "@noble/ed25519": "^3.3.0",
     "@noble/hashes": "^2.5.1",
     "@overpay/sdk": "^0.0.2",
     "@scure/base": "^2.5.1",
-    "@scure/bip39": "^2.5.0"
+    "@scure/bip39": "^2.5.0",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "jsqr": "^1.4.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
-  "engines": { "node": ">=22" },
-  "repository": { "type": "git", "url": "git+https://github.com/burnrate-ai/shield-treasury.git" }
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/burnrate-ai/shield-treasury.git"
+  }
 }
